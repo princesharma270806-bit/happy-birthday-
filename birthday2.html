@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Only Love! 💖</title>
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .instruction {
+            color: #ff4d6d;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            animation: bounce 1.5s infinite;
+            z-index: 5;
+        }
+
+        /* Gift Box Container */
+        .gift-container {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 5;
+        }
+
+        .gift-container:hover {
+            transform: scale(1.05);
+        }
+
+        /* Gift Box Styling */
+        .gift-box {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            background-color: #ff4d6d;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Ribbon */
+        .gift-box::before, .gift-lid::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35px;
+            height: 100%;
+            background-color: #fff3b0;
+        }
+
+        /* Gift Lid */
+        .gift-lid {
+            position: absolute;
+            top: -22px;
+            left: -5px;
+            width: 170px;
+            height: 30px;
+            background-color: #ff758f;
+            border-radius: 5px;
+            z-index: 6;
+            transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s;
+        }
+
+        .gift-lid::after {
+            content: '💝';
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+        }
+
+        /* Birthday Message Container */
+        .message-container {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            text-align: center;
+            width: 350px;
+            opacity: 0;
+            transition: all 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .message-container h1 {
+            color: #ff4d6d;
+            font-size: 2.3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+            white-space: nowrap;
+        }
+
+        .name-tag {
+            color: #c9184a;
+            font-size: 1.8rem;
+            font-weight: bold;
+            background-color: #fff;
+            padding: 10px 25px;
+            border-radius: 50px;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 2px solid #ffb3c1;
+        }
+
+        .personal-note {
+            font-size: 1.1rem;
+            color: #590d22;
+            font-weight: 500;
+            line-height: 1.4;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* --- Pure Animated Floating Hearts Styling --- */
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            background-color: #ff4d6d;
+            display: inline-block;
+            height: 20px;
+            width: 20px;
+            transform: rotate(-45deg);
+            pointer-events: none;
+            animation: floatUp linear infinite;
+        }
+
+        .floating-heart::before,
+        .floating-heart::after {
+            content: "";
+            background-color: #ff4d6d;
+            border-radius: 50%;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+        }
+
+        .floating-heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .floating-heart::after {
+            top: 0;
+            left: 10px;
+        }
+
+        /* --- Animations --- */
+        .gift-container.open .gift-lid {
+            transform: translateY(-120px) rotate(-35px) scale(0.8);
+            opacity: 0;
+        }
+
+        .gift-container.open .message-container {
+            transform: translateX(-50%) translateY(-240px) scale(1);
+            opacity: 1;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(-45deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-105vh) rotate(-45deg) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Music -->
+    <audio id="bdayMusic" loop>
+        <source src="https://assets.mixkit.co/active_storage/sfx/123/123-84.wav" type="audio/wav">
+    </audio>
+
+    <div class="instruction" id="instructionText">Click to open your gift, My Love! 🎁</div>
+
+    <div class="gift-container" onclick="openGift()">
+        <div class="gift-lid"></div>
+        <div class="gift-box"></div>
+        
+        <div class="message-container">
+            <!-- 1. Heading -->
+            <h1>🎂 Happy Birthday
+                  ,My Love! 💖</h1>
+            
+            <!-- 2. GF Ka Naam -->
+            <div class="name-tag">💖 nancy 💖</div>
+            
+            <!-- 3. Dil Waali Line -->
+            <div class="personal-note">
+                "Happy Birthday, my love! I miss you so much today. Just wanted to remind you that you are the only one I love, and you mean the absolute world to me. Always and forever. 💖 "
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openGift() {
+            const container = document.querySelector('.gift-container');
+            if(container.classList.contains('open')) return;
+
+            container.classList.add('open');
+            document.getElementById('instructionText').style.display = 'none';
+
+                      // Lagatar animated hearts generate karne wala function
+            setInterval(createHeart, 150); 
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            
+            // Screen par alag-alag jagah se hearts nikalne ke liye random width
+            heart.style.left = Math.random() * 100 + "vw";
+            
+            // Hearts ka size random chota-bada karne ke liye
+            const scale = Math.random() * 0.8 + 0.4;
+            heart.style.transform = `rotate(-45deg) scale(${scale})`;
+            
+            // Speed random karne ke liye (kuch jaldi jayenge, kuch dheere)
+            const duration = Math.random() * 3 + 3; // 3 to 6 seconds
+            heart.style.animationDuration = duration + "s";
+            
+            // Random pink/red shades ke liye color change
+            const colors = ['#ff0a54', '#ff477e', '#ff7096', '#ff85a1', '#ff99b6', '#ff5c8a'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            heart.style.backgroundColor = randomColor;
+            
+            // CSS ki pseudo-elements (before/after) ke colors bhi set karne ke liye inline style rule update
+            const style = document.createElement('style');
+            style.innerHTML = `.floating-heart { background-color: ${randomColor}; }`;
+            
+            document.body.appendChild(heart);
+
+            // Screen ke bahar jaane ke baad element delete ho jayega taaki hang na ho
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+    </script>
+
+</body>
+</html>
